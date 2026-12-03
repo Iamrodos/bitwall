@@ -301,7 +301,8 @@ def play(path, rows, walls, args, stop, seek=None, held=None, subs=None):
         if kept:
             kept[0].close()
         layers[t] = bitwall.video.Layer(t, place=0, take=True, data=True,
-                                        codec=walls[t]["codec"], fps=fps, start=start)
+                                        codec=walls[t]["codec"], fps=fps, start=start,
+                                        instance=getattr(args, "instance", None))
         fresh.append(t)
     threads = [threading.Thread(target=layers[t].open) for t in fresh]
     for th in threads:
@@ -730,6 +731,12 @@ def main(argv=None, stop=None, held=None):
                     help="seconds to show them later; negative sooner")
     ap.add_argument("target", nargs="?", help="the wall, host:wall, when there is no layout")
     args = ap.parse_args(argv)
+    # The instance a controller started this under, taken once, here: every
+    # layer the film opens says it, on every wall of the layout and every
+    # time it opens again (the next film, or after a pause for an empty room),
+    # so each wall's `sessions` names what is showing on it. Left to the
+    # layers, only the first one opened would take it from the environment.
+    args.instance = os.environ.pop("BITWALL_INSTANCE", None)
     if args.speed <= 0:
         ap.error("--speed is more than 0")
     if args.audio and args.speed != 1 and not args.sound:
