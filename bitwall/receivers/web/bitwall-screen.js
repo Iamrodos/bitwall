@@ -814,6 +814,7 @@
           self.measureAll();
           self.sendBox();
           self.layout();
+          self.redrawAll();
         });
       }
       // Bound whatever the sender has asked for: what a press is worth is
@@ -962,6 +963,17 @@
     },
 
     /* -- the picture ------------------------------------------------- */
+
+    /* Every cell drawn again. A face that loads late (the icons, fetched
+     * only once one is drawn) leaves what was drawn while it loaded
+     * blank, as font-display: block asks, and a layout that finds the
+     * wall the same size paints nothing; so a load repaints the lot. */
+    redrawAll: function () {
+      if (!this.cols) return;
+      this.grid.dirty.fill(1);
+      for (var z = 1; z < LAYERS; z++) if (this.cl[z]) this.cl[z].grid.dirty.fill(1);
+      this.schedule();
+    },
 
     wipe: function () {
       var ctx = this.ctx;
