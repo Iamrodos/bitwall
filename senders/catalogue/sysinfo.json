@@ -1,0 +1,13 @@
+{
+  "label": "System",
+  "description": "The machine it runs on: what it is, its receiver, the senders and services it runs, and graphs of CPU, GPU or load, temperature or network, and memory",
+  "start": "../sysinfo/main.py",
+  "options": {
+    "font": {"type": "font", "label": "Font size",
+             "description": "Cell size on the wall", "default": 20, "min": 6, "max": 40},
+    "graphs": {"type": "choice", "label": "Graphs",
+               "description": "Which graphs, in order; auto picks what the machine can read",
+               "choices": ["auto", "cpu,load,mem,net", "cpu,gpu,temp,mem", "cpu,mem,net,swap", "cpu,load,temp,mem"],
+               "default": "auto"}
+  }
+}
